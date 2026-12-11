@@ -54,8 +54,8 @@ class MyScene1 extends Phaser.Scene {
     }
 
     create = () => {
-        let text = this.add.text(100, 100, "Phaser 3").setFontSize(48).setColor('#00f');
-        let timer = this.time.delayedCall(1000, () => {
+        const text = this.add.text(100, 100, "Phaser 3").setFontSize(48).setColor('#00f');
+        const timer = this.time.delayedCall(1000, () => {
             this.scene.start("MyScene2");
         });
     }
@@ -194,9 +194,9 @@ class MyScene2 extends Phaser.Scene {
         const turnOp = 3 - turn;
         let gain = 0;
         for (let i = 1; i < 8; i++) {
-            let tileMap = this.tilemap.getTileAt(originX + deltaX * i, originY + deltaY * i);
+            const tileMap = this.tilemap.getTileAt(originX + deltaX * i, originY + deltaY * i);
             if (tileMap) {
-                let tile = tileMap.index;
+                const tile = tileMap.index;
                 if (tile == turnOp) {
                     gain++;
                 } else if (tile == turn) {
@@ -278,7 +278,7 @@ const config = {
         default: "arcade",
         arcade: {
             debug: true,
-            gravity: { y: 300 }
+            gravity: { x: 0, y: 300 }
         }
     },
     fps: {
