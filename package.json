@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node index.js",
     "dev": "nodemon index.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "parceltest": "mkdir -p dist && cp -rf game/assets dist/assets && parcel game/index.html",
     "parcelbuild": "tsc --noEmit && parcel build game/index.html --out-dir build --no-source-maps --public-url ./ && cp -rf game/assets build/assets"
   },
@@ -16,11 +18,13 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "eslint": "^9.39.5",
     "express": "^4.18.2",
     "nodemon": "^3.0.1",
     "phaser": "^3.60.0"
   },
   "devDependencies": {
-    "typescript": "^5.1.6"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
   }
 }
